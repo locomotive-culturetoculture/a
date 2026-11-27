@@ -51,12 +51,13 @@
     .gallery {
       max-width: 1200px;
       margin: 0 auto;
-      column-count: 4; /* PCでは4列 */
+      column-count: 3;
       column-gap: 16px;
     }
 
-    @media (max-width: 900px) { .gallery { column-count: 3; } }
-    @media (max-width: 600px) { .gallery { column-count: 2; column-gap: 12px; } } /* スマホでは2列 */
+    @media (max-width: 600px) {
+      .gallery { column-count: 2; column-gap: 12px; }
+    }
 
     /* 各イラストのカード */
     .pin {
@@ -78,7 +79,7 @@
 
     .pin img {
       width: 100%;
-      height: auto; /* 縦長・横長そのままの比率で並ぶ */
+      height: auto;
       display: block;
     }
 
@@ -158,4 +159,96 @@
     }
 
     .modal-desc {
-      font-size:
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(240, 234, 255, 0.88);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">// ARCHIVE</p>
+    <h1>My Gallery</h1>
+    <p>画像をタップすると説明が表示されます</p>
+  </header>
+
+  <main class="gallery">
+
+    <!-- ▼ 1枚目 -->
+    <article class="pin"
+      data-title="１"
+      data-meta="2026 // 01"
+      data-desc="１です">
+      <img src="1.jpg" alt="１" loading="lazy" />
+      <div class="pin-info">
+        <h2 class="pin-title">１</h2>
+      </div>
+    </article>
+
+    <!-- ▼ 2枚目 -->
+    <article class="pin"
+      data-title="２"
+      data-meta="2026 // 02"
+      data-desc="２です">
+      <img src="2.jpg" alt="２" loading="lazy" />
+      <div class="pin-info">
+        <h2 class="pin-title">２</h2>
+      </div>
+    </article>
+
+    <!-- ▼ 3枚目 -->
+    <article class="pin"
+      data-title="３"
+      data-meta="2026 // 03"
+      data-desc="３です">
+      <img src="3.jpg" alt="３" loading="lazy" />
+      <div class="pin-info">
+        <h2 class="pin-title">３</h2>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- タップ時に開く詳細ウィンドウ -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <p class="modal-meta" id="modalMeta"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    document.querySelectorAll('.pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        const img = pin.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalMeta.textContent = pin.dataset.meta;
+        modalTitle.textContent = pin.dataset.title;
+        modalDesc.textContent = pin.dataset.desc;
+        modal.classList.add('is-open');
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => {
+      modal.classList.remove('is-open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    });
+  </script>
+
+</body>
+</html>
